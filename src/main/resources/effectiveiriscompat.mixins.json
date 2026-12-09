@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.supersnetwork.effectiveiriscompat.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "LodestoneShaderStateMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

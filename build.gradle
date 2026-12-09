@@ -1,0 +1,38 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.supersnetwork'
+version = '1.0.0'
+
+base {
+    archivesName = 'effective-iris-compat'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}
+
+// These declarations are only used to compile the mod. Iris and Mixin supply
+// the actual classes in Minecraft; no stub classes belong in the mod JAR.
+sourceSets {
+    compileStubs {
+        java.srcDir 'tools/compile-stubs'
+    }
+    main {
+        compileClasspath += sourceSets.compileStubs.output
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.compilerArgs.add('-proc:none')
+}
+
+tasks.named('jar') {
+    archiveVersion = "${project.version}-mc1.20.1"
+}
