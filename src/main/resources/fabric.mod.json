@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "name": "Effective Iris Compat",
   "description": "Corrects Lodestone shader pipeline detection for Effective and Iris on Minecraft 1.20.1.",
+  "icon": "icon.png",
   "environment": "client",
   "mixins": [
     "effectiveiriscompat.mixins.json"
